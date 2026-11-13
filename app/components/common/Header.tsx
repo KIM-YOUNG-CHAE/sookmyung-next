@@ -79,7 +79,6 @@ export default function Header() {
         }
     };
 
-
     return (
         <header 
             className="header-wrap" 
@@ -121,7 +120,11 @@ export default function Header() {
                 >
                     사이트맵
                 </button>
+                <div className='etc-box'>
+                <Link href={"/login"}>LOGIN</Link>
             </div>
+            </div>
+            
             <LayerPopup
                 isOpen={isOpen('sitemap')}
                 popupType="sitemap"

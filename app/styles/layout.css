@@ -32,7 +32,7 @@ body:not(.main) .header-wrap{position:relative;border-bottom:1px solid var(--col
 .header-box .header-logo a{display:flex;align-items:center;line-height:1;gap:8px;}
 .header-box .header-logo a::before{content:'';width:4rem;height:4.6rem;background:url(../../public/assets/images/common/img-header-logo@2x.png) no-repeat 0 0/100%;}
 .header-box .header-logo a span{font-size:2.4rem;font-weight:var(--font-weight-bold);color:var(--white100);line-height:3.2rem;}
-.gnb-ul{display:flex;padding:3.7rem 7.6rem 0 0;}
+.gnb-ul{display:flex;padding:3.7rem 11.6rem 0 0;}
 .gnb-ul > li{position:relative;padding-right:clamp(4rem, 3.333vw, 6.4rem);box-sizing:border-box;transition:padding 0.2s;transition-delay:0s;}
 .gnb-ul > li > a{display:inline-block;padding:0 0 3.4rem 0;border-bottom:3px solid transparent;height:100%;font-size:clamp(1.8rem, 1.042vw, 2rem);line-height:2.8rem;color:var(--white100);font-weight:var(--font-weight-medium);transition:all 0.4s ease;box-sizing:border-box;}
 .gnb-ul > li > a:hover{border-color:var(--color06);}
@@ -45,6 +45,8 @@ body:not(.main) .header-wrap{position:relative;border-bottom:1px solid var(--col
 .sub-mn > li > a.active{color:var(--color06);}
 .header-util{position:absolute;top:0;right:0;}
 .gnb-bg{display:block;position:absolute;top:100%;left:-50vw;z-index:30;border-top:1px solid var(--color04);width:200vw;background-color:var(--white100);opacity:0;visibility:hidden;transition:all 0.4s 0.2s ease;}
+.header-wrap .etc-box{position:absolute;top:50%;right:8rem;transform:translateY(-50%);}
+.header-wrap .etc-box a{display:block;font-size:1.4rem;font-weight:var(--font-weight-medium);color:var(--white100);line-height:2rem;}
 
 body:not(.main) .header-wrap,
 body.gnb-open .header-wrap{background-color:var(--white100)}
@@ -62,6 +64,8 @@ body.gnb-open .sub-mn{opacity:1;visibility:visible;}
 body.gnb-open .sub-mn > li > a{transform:translateY(0);transition-delay:0.2s;}
 body.gnb-open .gnb-bg{height:auto;min-height:33.6rem;border-bottom:1px solid var(--color05);opacity:1;visibility:visible;transition-delay:0s;}
 body:not(.gnb-open) .gnb-bg{height:0 !important;}
+body.gnb-open .etc-box a,
+body:not(.main) .etc-box a{color:var(--color01)}
 
 /* site-map */
 .sitemap-wrap{display:none;position:fixed;top:0;left:0;z-index:200;padding:7rem 0;width:100vw;height:100vh;background-color:var(--black70);overflow-y:auto;box-sizing:border-box;}
@@ -165,8 +169,8 @@ body.gnb-open .btn-sitemap-open{background-color:var(--color01)}
 
     /* header */
     .header-box{height:6.4rem;}
-    .header-box .header-logo a::before{width:3.8rem;height:4.4rem;}
-    .header-box .header-logo a span{font-size:1.8rem;line-height:2.4rem;letter-spacing:-0.04em;;}
+    .header-box .header-logo a::before{width:3rem;height:3.6rem;}
+    .header-box .header-logo a span{font-size:1.6rem;line-height:2.2rem;letter-spacing:-0.04em;;}
     .btn-menu{display:block;position:absolute;top:1.5rem;right:2rem;margin:0;width:3.2rem;height:3.2rem;background-color:var(--white100);mask:url(../../public/assets/images/common/btn-all-menu-w.svg) no-repeat center/100%;text-indent:-9999px;overflow:hidden;}    
     .m-gnb{display:block;position:fixed;top:6.4rem;right:-100%;z-index:300;width:100%;height:calc(100% - 6.4rem);background-color:var(--white100);box-sizing:border-box;opacity:0;visibility:hidden;}
 	.m-gnb.on{right:0;opacity:1;visibility:visible;transition:all .3s;}
@@ -180,7 +184,10 @@ body.gnb-open .btn-sitemap-open{background-color:var(--color01)}
     .m-sub-mn.open{padding:2rem 0;}
     .m-sub-mn > li > a{display:block;padding:8px 2rem;font-size:1.6rem;font-weight:var(--font-weight-bold);color:var(--color01);line-height:2.4rem;}
     .m-gnb .close-menu{position:absolute;top:-3.4rem;right:2rem;width:3.2rem;height:3.2rem;background:url(../../public/assets/images/common/btn-close-menu.svg) no-repeat 0 0/100%;text-indent:-9999px;overflow:hidden;transform:translateY(-50%);}
-    
+    .header-wrap .etc-box{right:7rem;}
+    .header-wrap .etc-box a{display:block;font-size:1.2rem;line-height:1.8rem;}
+
+
     body:not(.main) .btn-menu{background-color:var(--color01)}
     body.m-gnb-open .header-box{position:fixed;top:0;left:0;z-index:100;width:100%;background-color:var(--white100);}
     body.m-gnb-open .header-box .header-logo a::before{background-image:url(../../public/assets/images/common/img-header-logo-blue@2x.png);}

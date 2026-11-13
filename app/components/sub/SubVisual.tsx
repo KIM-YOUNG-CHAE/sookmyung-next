@@ -16,7 +16,7 @@ export default function SubVisual() {
         });
     });
 
-    const currentTitle = matchedItem ? matchedItem.title : "서브 비주얼";
+    const currentTitle = matchedItem ? matchedItem.title : "";
 
     return (
         <div className="sub-visual-box">

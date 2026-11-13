@@ -129,7 +129,7 @@ img, input, select, textarea {vertical-align:middle;}
 
 /* common */
 html{font-size:10px;overflow-x:hidden;}
-body{position:relative;background-color:#fff;font-family:'NotoSans', sans-serif;font-weight:400;font-size:1.6rem;color:#000;/* iOS 특정 텍스트 확대 문제 해결 */-webkit-text-size-adjust:none;-moz-text-size-adjust:none;-ms-text-size-adjust:none;overflow-x:hidden;}
+body{position:relative;background-color:#fff;font-family:'NotoSans', sans-serif;font-weight:400;font-size:1.6rem;color:#121212;/* iOS 특정 텍스트 확대 문제 해결 */-webkit-text-size-adjust:none;-moz-text-size-adjust:none;-ms-text-size-adjust:none;overflow-x:hidden;}
 a{word-break:break-word;}
 img{max-width:100%;}
 address{font-style:normal;}
