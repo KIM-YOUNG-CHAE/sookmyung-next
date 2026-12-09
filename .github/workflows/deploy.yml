@@ -26,7 +26,7 @@ jobs:
             docker rm sookmyung-next || true
 
             docker build \
-              --build-arg NEXT_PUBLIC_BACKEND_URL=http://43.203.206.197:10000 \
+              --build-arg NEXT_PUBLIC_BACKEND_URL=http://kyc-sookmyung.duckdns.org \
               -t sookmyung-next .
 
             docker run -d \
