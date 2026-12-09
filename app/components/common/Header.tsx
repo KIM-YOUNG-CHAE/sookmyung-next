@@ -15,7 +15,7 @@ export default function Header() {
     const [openMobileSubMenu, setOpenMobileSubMenu] = useState<number | null>(null);
     const headerRef = useRef<HTMLElement>(null);
     const subMenuRefs = useRef<(HTMLUListElement | null)[]>([]);
-    const {isAuthenticated, setIsAuthenticated, setMember} = useAuthStore()
+    const { isAuthenticated, setIsAuthenticated, setMember } = useAuthStore()
 
 
     const logout = async () => {
@@ -69,7 +69,11 @@ export default function Header() {
     }, []);
 
     const handleOpenGnb = () => {
-        document.body.classList.add('gnb-open');
+        const isMobile = typeof window !== "undefined" ? window.innerWidth < 1024 : false;
+        if (isMobile || isMobileMenuOpen || document.body.classList.contains("m-gnb-open")) {
+            return;
+        }
+        document.body.classList.add("gnb-open");
     };
 
     const handleCloseGnb = (e: React.FocusEvent<HTMLElement>) => {
