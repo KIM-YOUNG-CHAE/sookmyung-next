@@ -1,4 +1,3 @@
-cat << 'EOF' > Dockerfile
 FROM node:24-alpine AS builder
 
 WORKDIR /app
@@ -23,4 +22,3 @@ COPY --from=builder /app/next.config.* ./
 
 EXPOSE 3000
 CMD ["npm", "run", "start"]
-EOF
