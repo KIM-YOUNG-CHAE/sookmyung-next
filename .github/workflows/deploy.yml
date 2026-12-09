@@ -17,19 +17,22 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            cd ~/mynextapp
+            set -e
+            cd /home/ubuntu/sookmyung-next
 
             git pull origin main
 
-            docker stop mynextapp || true
-            docker rm mynextapp || true
+            docker stop sookmyung-next || true
+            docker rm sookmyung-next || true
 
-            docker build -t mynextapp .
+            docker build \
+              --build-arg NEXT_PUBLIC_BACKEND_URL=http://43.203.206.197:10000 \
+              -t sookmyung-next .
 
             docker run -d \
-              --name mynextapp \
-              -p 80:3000 \
+              --name sookmyung-next \
+              -p 3000:3000 \
               --restart always \
-              mynextapp
+              sookmyung-next
 
             docker image prune -f
