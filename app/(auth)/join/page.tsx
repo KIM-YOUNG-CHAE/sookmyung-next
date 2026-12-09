@@ -134,7 +134,6 @@ export default function page() {
                                             validate: {
                                                 matchPassword: (memberPasswordConfirm) => {
                                                     const { memberPassword } = getValues()
-                                                    console.log(memberPassword, memberPasswordConfirm, memberPassword === memberPasswordConfirm)
                                                     return memberPassword === memberPasswordConfirm
                                                 }
                                             }
