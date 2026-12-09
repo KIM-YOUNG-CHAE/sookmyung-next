@@ -95,7 +95,8 @@
     .bn-write-common .b-table-box .b-row-box .b-con-box .b-con{flex-wrap:wrap;padding:1rem;width:100%;}
 	.bn-write-common .b-table-box .b-row-box .b-con-box .b-con.b-period-con{gap:5px;}
     .bn-write-common .b-table-box .b-row-box .b-con-box .b-con.b-period-con > div:not(.b-chk-box){width:100%;}
-    .bn-write-common .b-table-box .b-row-box .b-con-box .b-con .b-file-btn{width:10rem;}
+    .bn-write-common .b-table-box .b-row-box .b-con-box .b-con.b-period-con .react-datepicker-wrapper{width:100%;}
+	.bn-write-common .b-table-box .b-row-box .b-con-box .b-con .b-file-btn{width:10rem;}
 	.bn-write-common .b-table-box .b-row-box .b-con-box .b-con .b-file-btn span{font-size:1.3rem;line-height:1.9rem;}
 	.bn-write-common .b-table-box .b-row-box .b-con-box .b-file-box{padding:0 1rem 1rem;}
 	.bn-write-common .b-table-box .b-row-box .b-con-box .b-file-box ul{gap:5px;}
