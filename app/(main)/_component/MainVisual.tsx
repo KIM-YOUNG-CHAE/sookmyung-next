@@ -36,9 +36,9 @@ export default function MainVisual() {
                             <Image src={imgMainVi01} alt="" priority />
                         </div>
                         <div className="visual-txt-box">
-                            <p className="txt01">SOOKMYUNG WOMEN’S UNIVERSITY</p>
-                            <p className="txt02">DEPARTMENT OF<br />VISUAL & MEDIA DESIGN</p>
-                            <p className="txt03">마음과 시대에 소통하는 디자이너</p>
+                            <p className="txt01">SOOKMYUNG WOMEN'S UNIVERSITY</p>
+                            <p className="txt02">DEPARTMENT OF<br />FRONTEND ENGINEERING</p>
+                            <p className="txt03">사용자와 기술에 소통하는 개발자</p>
                         </div>
                     </SwiperSlide>
                     <SwiperSlide>
@@ -47,8 +47,8 @@ export default function MainVisual() {
                         </div>
                         <div className="visual-txt-box">
                             <p className="txt01">SOOKMYUNG WOMEN’S UNIVERSITY</p>
-                            <p className="txt02">DEPARTMENT OF<br />VISUAL & MEDIA DESIGN</p>
-                            <p className="txt03">마음과 시대에 소통하는 디자이너</p>
+                            <p className="txt02">DEPARTMENT OF<br />WEB & FRONTEND DEV</p>
+                            <p className="txt03">감각과 코드로 경험을 설계하는 개발자</p>
                         </div>
                     </SwiperSlide>
                 </Swiper>

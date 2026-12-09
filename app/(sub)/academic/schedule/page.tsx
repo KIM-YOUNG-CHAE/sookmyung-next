@@ -1,4 +1,4 @@
-import ScheduleList from "@/app/components/academic/ScheduleList";
+import ScheduleList from "./_component/ScheduleList";
 
 export default function page() {
     return (

@@ -1,16 +1,23 @@
-import Link from "next/link";
+"use client";
 
-export default function BoardCommonList() {
+import Link from "next/link";
+import { isTopNoticeActive } from "@/app/utils/notice";
+import { BoardCommonListProps } from "@/app/types/board";
+import { isNewPost } from "@/app/utils/board";
+
+export default function BoardCommonList({
+    posts = [],
+    basePath = "/community/notice",
+    currentPage = 1,
+    pageSize = 10,
+    totalCount,
+}: BoardCommonListProps) {
+    const safePosts = Array.isArray(posts) ? posts : [];
+    const total = totalCount ?? safePosts.length;
+    const startIndex = (currentPage - 1) * pageSize;
+
     return (
         <div className="bn-list-common">
-            <div className="b-top-info-wrap">
-                <div className="adm-chk">
-                    <span className="chk-toggle">
-                        <input id="adm-chk" type="checkbox" value="on" />
-                    </span>
-                    <label htmlFor="adm-chk">전체 선택/비선택</label>
-                </div>
-            </div>
             <table>
                 <caption className="hide">일반게시판(기본형)</caption>
                 <colgroup>
@@ -30,105 +37,52 @@ export default function BoardCommonList() {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr className="b-top-box">
-                        <td className="b-num-box"><span className="b-notice">공지</span></td>
-                        <td className="b-td-title">
-                            <span className="article-chk" data-aritlce-no="">
-                                <label className="hide" htmlFor="article01">게시글 선택</label>
-                                <input type="checkbox" id="article01" value="" />
-                            </span>
-                            <div className="b-title-box">
-                                <Link href="#none" title="자세히 보기">
-                                    <span className="b-title">일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다.</span>
-                                </Link>
-                                <div className="b-etc-box">
-                                    <p className="b-new"><span>N</span></p>
-                                </div>
-                                <div className="b-m-con">
-                                    <span className="b-notice">공지</span>
-                                    <span className="b-writer">관리자</span>
-                                    <span className="b-date">2021-07.05</span>
-                                    <span className="b-hit">300</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>관리자</td>
-                        <td>2021.07.05</td>
-                        <td>300</td>
-                    </tr>
-                    <tr className="b-top-box">
-                        <td className="b-num-box"><span>3</span></td>
-                        <td className="b-td-title">
-                            <span className="article-chk" data-aritlce-no="">
-                                <label className="hide" htmlFor="article01">게시글 선택</label>
-                                <input type="checkbox" id="article01" value="" />
-                            </span>
-                            <div className="b-title-box">
-                                <Link href="#none" title="자세히 보기">
-                                    <span className="b-title">일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다.</span>
-                                </Link>
-                                <div className="b-etc-box">
-                                    <p className="b-new"><span>N</span></p>
-                                </div>
-                                <div className="b-m-con">
-                                    <span className="b-writer">관리자</span>
-                                    <span className="b-date">2021-07.05</span>
-                                    <span className="b-hit">300</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>관리자</td>
-                        <td>2021.07.05</td>
-                        <td>300</td>
-                    </tr>
-                    <tr>
-                        <td className="b-num-box"><span>2</span></td>
-                        <td className="b-td-title">
-                            <span className="article-chk" data-aritlce-no="">
-                                <label className="hide" htmlFor="article02">게시글 선택</label>
-                                <input type="checkbox" id="article02" value="" />
-                            </span>
-                            <div className="b-title-box">
-                                <Link href="#none" title="자세히 보기">
-                                    <span className="b-title">일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다.</span>
-                                </Link>
-                                <div className="b-etc-box">
-                                </div>
-                                <div className="b-m-con">
-                                    <span className="b-writer">관리자</span>
-                                    <span className="b-date">2021-07.05</span>
-                                    <span className="b-hit">300</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>관리자</td>
-                        <td>2021.07.05</td>
-                        <td>300</td>
-                    </tr>
-                    <tr>
-                        <td className="b-num-box"><span>1</span></td>
-                        <td className="b-td-title">
-                            <span className="article-chk" data-aritlce-no="">
-                                <label className="hide" htmlFor="article02">게시글 선택</label>
-                                <input type="checkbox" id="article02" value="" />
-                            </span>
-                            <div className="b-title-box">
-                                <Link href="#none" title="자세히 보기">
-                                    <span className="b-title">일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다. 일반 게시판 게시글 영역입니다.</span>
-                                </Link>
-                                <div className="b-etc-box">
-                                </div>
-                                <div className="b-m-con">
-                                    <span className="b-writer">관리자</span>
-                                    <span className="b-date">2021-07.05</span>
-                                    <span className="b-hit">300</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>관리자</td>
-                        <td>2021.07.05</td>
-                        <td>300</td>
-                    </tr>
+                    {safePosts.length === 0 ? (
+                        <tr>
+                            <td colSpan={5}>등록된 게시글이 없습니다.</td>
+                        </tr>
+                    ) : (
+                        safePosts.map((post, idx) => {
+                            const isActiveNotice = isTopNoticeActive(
+                                post.topNoticeYn,
+                                post.noticeEndDt
+                            );
+                            const displayNumber = total - (startIndex + idx);
+
+                            return (
+                                <tr
+                                    key={post.id}
+                                    className={isActiveNotice ? "b-top-box" : ""}
+                                >
+                                    <td className="b-num-box">
+                                        {isActiveNotice ? (
+                                            <span className="b-notice">공지</span>
+                                        ) : (
+                                            <span>{Math.max(1, displayNumber)}</span>
+                                        )}
+                                    </td>
+                                    <td className="b-td-title">
+                                        <div className="b-title-box">
+                                            <Link href={`${basePath}/${post.id}`} title="자세히 보기">
+                                                <span className="b-title">{post.title}</span>
+                                            </Link>
+                                            <div className="b-etc-box">
+                                                <p>{isNewPost(post.createdAt) && <span className="b-new">N</span>}</p>
+                                            </div>
+                                            <div className="b-m-con">
+                                                <span className="b-writer">{post.writer}</span>
+                                                <span className="b-date">{post.createdAt?.slice(0, 10)}</span>
+                                                <span className="b-hit">{post.viewCount ?? 0}</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>{post.writer}</td>
+                                    <td>{post.createdAt?.slice(0, 10)}</td>
+                                    <td>{post.viewCount ?? 0}</td>
+                                </tr>
+                            );
+                        })
+                    )}
                 </tbody>
             </table>
         </div>

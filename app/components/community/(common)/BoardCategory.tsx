@@ -1,4 +1,4 @@
-import { BoardCategoryProps } from "../../../types/board"
+import { BoardCategoryProps } from "@/app/types/board"
 
 
 export default function BoardCategory({

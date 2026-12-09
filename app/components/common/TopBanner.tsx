@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
+import Link from 'next/link';
 
 export default function TopBanner() {
     const [isVisible, setIsVisible] = useState(false);
@@ -61,13 +62,10 @@ export default function TopBanner() {
                     className="top-banner-swiper"
                 >
                     <SwiperSlide>
-                        <div><a href="#none"><span>상단 배너 내용01 상단 배너 내용01 상단 배너 내용01 </span></a></div>
+                        <div><Link href="/about/greeting" title="바로가기"><span>사용자 경험과 기술을 잇는 개발자, 프론트엔드학과에 오신 것을 환영합니다</span></Link></div>
                     </SwiperSlide>
                     <SwiperSlide>
-                        <div><a href="#none"><span>상단 배너 내용02 상단 배너 내용02 상단 배너 내용02 </span></a></div>
-                    </SwiperSlide>
-                    <SwiperSlide>
-                        <div><a href="#none"><span>상단 배너 내용03 상단 배너 내용03 상단 배너 내용03 </span></a></div>
+                        <div><Link href="/about/intro" title="바로가기"><span>웹의 새로운 표준을 만들어가는 프론트엔드학과 교육 비전을 만나보세요</span></Link></div>
                     </SwiperSlide>
                 </Swiper>
                 <div className="control-wrap">

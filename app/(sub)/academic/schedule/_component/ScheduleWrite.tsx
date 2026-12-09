@@ -1,6 +1,6 @@
 "use client"
 
-import BoardButton from "../community/(common)/BoardButton";
+import BoardButton from "@/app/components/community/(common)/BoardButton";
 
 export default function ScheduleWrite() {
     return (

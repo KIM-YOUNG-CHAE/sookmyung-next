@@ -41,10 +41,12 @@
 .bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-question .b-q-con{font-size:2rem;font-weight:var(--font-weight-medium);color:var(--color01);line-height:2.8rem;}
 .bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-answer{display:flex;flex-direction:column;gap:1.2rem;position:relative;max-height:0;border:1px solid var(--color04);background-color:var(--color23);overflow:hidden;opacity:0;}
 .bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-answer .b-a-con{font-size:1.6rem;font-weight:var(--font-weight-medium);color:var(--color01);line-height:2.4rem;}
-.bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-answer .b-btn-modify{display:block;align-self:flex-end;padding:5px 1rem;border:1px solid var(--color14);border-radius:5px;font-size:1.4rem;font-weight:var(--font-weight-bold);color:var(--color06);line-height:1;box-sizing:border-box;}
+.bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-answer .b-btn-area{display:flex;justify-content:flex-end;gap:5px;}
+.bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-answer .b-btn-area .b-btn-modify{padding:5px 1rem;border:1px solid var(--color14);border-radius:5px;font-size:1.4rem;font-weight:var(--font-weight-bold);color:var(--color06);line-height:1;box-sizing:border-box;}
+.bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-answer .b-btn-area .b-btn-delete{padding:5px 1rem;border:1px solid var(--color21);border-radius:5px;font-size:1.4rem;font-weight:var(--font-weight-bold);color:var(--color21);line-height:1;box-sizing:border-box;}
+
 /* active */
 .bn-list-faq .b-faq-list-wrap .b-faq-list-box ul li.active .b-faq-item .b-faq-answer{margin:0 4rem 4rem;padding:2rem 2.4rem;opacity:1;transition:max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;}
-
 
 /* 학사일정 목록 - bn-list-schedule */
 .bn-list-schedule{position:relative;}
@@ -108,6 +110,9 @@
 	.bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-answer{gap:1rem;}
 	.bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-answer .b-a-con{font-size:1.4rem;line-height:2rem;}
 	.bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-answer .b-btn-modify{padding:3px 8px;font-size:1.3rem;}
+	.bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-answer .b-btn-area{gap:4px;}
+	.bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-answer .b-btn-area .b-btn-modify{padding:3px 8px;font-size:1.3rem;}
+	.bn-list-faq .b-faq-list-wrap .b-faq-list-box .b-faq-item .b-faq-answer .b-btn-area .b-btn-delete{padding:3px 8px;font-size:1.3rem;}
 	/* active */
 	.bn-list-faq .b-faq-list-wrap .b-faq-list-box ul li.active .b-faq-item .b-faq-answer{margin:0 2rem 2rem;padding:1.5rem;}
 

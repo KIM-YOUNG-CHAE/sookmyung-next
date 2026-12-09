@@ -1,9 +1,7 @@
-import SubPath from "../components/sub/SubPath";
-import SubTitle from "../components/sub/SubTitle";
 import SubVisual from "../components/sub/SubVisual";
 import "../styles/board/board.css";
 
-export default function AuthLayout({
+export default async function AuthLayout({
     children,
 }: {
     children: React.ReactNode;

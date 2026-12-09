@@ -1,4 +1,5 @@
-import BoardButton from "../community/(common)/BoardButton";
+import BoardButton from "@/app/components/community/(common)/BoardButton";
+
 
 export default function ScheduleList() {
     return (
@@ -18,8 +19,8 @@ export default function ScheduleList() {
                     <li><a href="#year2026-month8" data-year="26" data-month="8" title="탭" className="tab-month-item">8월</a></li>
                     <li><a href="#year2026-month9" data-year="26" data-month="9" title="탭" className="tab-month-item">9월</a></li>
                     <li><a href="#year2026-month10" data-year="26" data-month="10" title="탭" className="tab-month-item">10월</a></li>
-                    <li className="active"><a href="#year2026-month11" data-year="26" data-month="11" title="탭" className="tab-month-item">11월</a></li>
-                    <li><a href="#year2026-month12" data-year="26" data-month="12" title="탭" className="tab-month-item">12월</a></li>
+                    <li><a href="#year2026-month11" data-year="26" data-month="11" title="탭" className="tab-month-item">11월</a></li>
+                    <li className="active"><a href="#year2026-month12" data-year="26" data-month="12" title="탭" className="tab-month-item">12월</a></li>
                     <li><a href="#year2027-month1" data-year="27" data-month="1" title="탭" className="tab-month-item">27.1월</a></li>
                     <li><a href="#year2027-month2" data-year="27" data-month="2" title="탭" className="tab-month-item">27.2월</a></li>
                 </ul>
@@ -229,7 +230,7 @@ export default function ScheduleList() {
                     </div>
                 </div>
             </div>
-            <BoardButton mode="list" align="right" />
+            {/* <BoardButton mode="list" align="right" /> */}
         </div>
     );
 }

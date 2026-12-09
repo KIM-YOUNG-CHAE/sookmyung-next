@@ -52,11 +52,16 @@ export default function MainCalendar() {
                                         prevEl: '.btn-date-prev',
                                         nextEl: '.btn-date-next',
                                     }}
+                                    autoplay={{
+                                        delay: 5000,
+                                        disableOnInteraction: false,
+                                        pauseOnMouseEnter: true,
+                                    }}
                                     className="mini-date-swiper"
                                 >
                                     {Array.from({ length: 31 }, (_, i) => {
-                                        const dayNumber = i + 1; 
-                                        const dayString = String(dayNumber).padStart(2, '0'); 
+                                        const dayNumber = i + 1;
+                                        const dayString = String(dayNumber).padStart(2, '0');
 
                                         const isToday = dayNumber === todayDate;
 
@@ -132,7 +137,7 @@ export default function MainCalendar() {
 
                             </div>
                         </div>
-                        <Link className="btn-more" href="#none">VIEW MORE</Link>
+                        <Link className="btn-more" href="/academic/schedule">VIEW MORE</Link>
                     </div>
                 </div>
             </div>

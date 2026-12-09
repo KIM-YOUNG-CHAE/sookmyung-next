@@ -5,6 +5,9 @@ import { NAV_ITEM } from '@/app/constants/navigation';
 import LayerPopup from '@/app/components/common/LayerPopup';
 import { usePopup } from '@/app/hooks/usePopup';
 import { useEffect, useRef, useState } from 'react';
+import { useMutation } from '@tanstack/react-query';
+import { ApiResponse } from '@/app/types/api-common';
+import useAuthStore from '@/app/stores/useAuthStore';
 
 export default function Header() {
     const { openPopup, closePopup, isOpen } = usePopup();
@@ -12,6 +15,36 @@ export default function Header() {
     const [openMobileSubMenu, setOpenMobileSubMenu] = useState<number | null>(null);
     const headerRef = useRef<HTMLElement>(null);
     const subMenuRefs = useRef<(HTMLUListElement | null)[]>([]);
+    const {isAuthenticated, setIsAuthenticated, setMember} = useAuthStore()
+
+
+    const logout = async () => {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/logout`, {
+            method: "POST",
+            credentials: "include" // 쿠키를 사용 = 전송을할 수도 받을수도 있음
+        })
+
+        if (!res.ok) {
+            throw new Error("Logout Error")
+        }
+        return await res.json()
+    }
+
+    const logoutMutation = useMutation({
+        mutationFn: logout,
+        onSuccess: (res: ApiResponse) => {
+            console.log("로그아웃 성공", res)
+            setIsAuthenticated(false);
+            setMember(null)
+        },
+        onError: (err) => {
+            console.error(err)
+            setIsAuthenticated(false);
+            setMember(null)
+        }
+    })
+
+    const handleLogoutOnClick = () => logoutMutation.mutate()
 
     useEffect(() => {
         const updateGnbBgHeight = () => {
@@ -80,9 +113,9 @@ export default function Header() {
     };
 
     return (
-        <header 
-            className="header-wrap" 
-            ref={headerRef} 
+        <header
+            className="header-wrap"
+            ref={headerRef}
             onMouseLeave={handleMouseLeave}
             onFocus={handleOpenGnb}
             onBlur={handleCloseGnb}
@@ -90,7 +123,7 @@ export default function Header() {
             <div className="header-box">
                 <h1 className="header-logo">
                     <Link href="/">
-                        <span>숙명여자대학교 디자인학과</span>
+                        <span>숙명여자대학교 프론트엔드학과</span>
                     </Link>
                 </h1>
 
@@ -121,10 +154,16 @@ export default function Header() {
                     사이트맵
                 </button>
                 <div className='etc-box'>
-                <Link href={"/login"}>LOGIN</Link>
+                    {isAuthenticated ? (
+                        <button type="button" onClick={handleLogoutOnClick}>
+                            LOGOUT
+                        </button>
+                    ) : (
+                        <Link href="/login">LOGIN</Link>
+                    )}
+                </div>
             </div>
-            </div>
-            
+
             <LayerPopup
                 isOpen={isOpen('sitemap')}
                 popupType="sitemap"
@@ -192,7 +231,7 @@ export default function Header() {
             </nav>
 
             <div className="gnb-bg mobile-hide">&nbsp;</div>
-            
+
 
         </header>
     );

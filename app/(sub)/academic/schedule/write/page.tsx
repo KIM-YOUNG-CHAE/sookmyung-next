@@ -1,4 +1,4 @@
-import ScheduleWrite from "@/app/components/academic/ScheduleWrite";
+import ScheduleWrite from "../_component/ScheduleWrite";
 
 export default function page() {
     return (

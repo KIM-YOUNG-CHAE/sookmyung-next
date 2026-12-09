@@ -1,15 +1,18 @@
-import MainVisual from "../components/main/MainVisual";;
-import MainQuickMenu from "../components/main/MainQuickMenu";
-import MainCalendar from "../components/main/MainCalendar";
-import MainNotice from "../components/main/MainNotice";
-import MainNews from "../components/main/MainNews";
-import MainGallery from "../components/main/MainGallery";
-import MainShortLink from "../components/main/MainShortLink";
+import MainVisual from "./_component/MainVisual";;
+import MainQuickMenu from "./_component/MainQuickMenu";
+import MainCalendar from "./_component/MainCalendar";
+import MainNotice from "./_component/MainNotice";
+import MainNews from "./_component/MainNews";
+import MainGallery from "./_component/MainGallery";
+import MainShortLink from "./_component/MainShortLink";
 import "../styles/main.css";
+import AuthHydration from "@/components/auth/AuthHydration";
 
-export default function page() {
+
+export default async function page() {
   return (
     <main className="main-content">
+      <AuthHydration />
       <MainVisual />
       <MainQuickMenu />
       <MainCalendar />
