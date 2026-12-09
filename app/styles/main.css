@@ -117,7 +117,7 @@
 .main-news-box .control-wrap .main-news-prev{transform:translate(calc(-100% - 2rem),-50%);}
 .main-news-box .control-wrap .main-news-next{background-image:url(../../public/assets/images/main/ico-main-mini-next-arrow@2x.png);transform:translate(calc(100% + 2rem),-50%);}
 .main-news-box .control-wrap > button.swiper-button-disabled{opacity:0.4;}
-.main-news-box .btn-more{position:absolute;top:-12.6rem;right:0;}
+.main-news-box .btn-more{position:absolute;top:-12.6rem;right:0;z-index:10;}
 
 /* 포토 갤러리 */
 .main-content-wrap05{padding:14rem 0 0;background-color:var(--color15);}
