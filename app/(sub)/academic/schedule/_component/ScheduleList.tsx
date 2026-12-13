@@ -1,236 +1,194 @@
-import BoardButton from "@/app/components/community/(common)/BoardButton";
+"use client";
 
+import { useMemo, useState } from "react";
+import BoardButton from "@/app/components/community/(common)/BoardButton";
+import { useScheduleList } from "@/app/hooks/useSchedule";
+import { ScheduleItem } from "@/app/types/schedule";
+
+
+const WEEKDAY_NAMES = ["일", "월", "화", "수", "목", "금", "토"];
+
+function parseDateParts(dateStr: string) {
+    const parts = dateStr.split("-").map(Number);
+    const year = parts[0];
+    const month = parts[1];
+    const day = parts[2];
+    const dateObj = new Date(year, (month ? month : 1) - 1, day ? day : 1);
+    const dayLabel = `${String(day ? day : 1).padStart(2, "0")}(${WEEKDAY_NAMES[dateObj.getDay()]})`;
+    return { year, month, dayLabel };
+}
 
 export default function ScheduleList() {
+    const [selectedYear, setSelectedYear] = useState<number>(2026);
+    const [activeMonthKey, setActiveMonthKey] = useState<string>("2026-12");
+
+    const { data: schedules = [], isLoading, isError, error } = useScheduleList({
+        year: selectedYear,
+    });
+
+    // 3월 ~ 12월(현재 연도) + 1월 ~ 2월(다음 연도) 탭 구성
+    const monthTabs = useMemo(() => {
+        const nextYear = selectedYear + 1;
+        const shortNextYear = String(nextYear).slice(-2);
+
+        const currentYearMonths = Array.from({ length: 10 }, (_, idx) => {
+            const month = idx + 3; // 3 ~ 12
+            return {
+                key: `${selectedYear}-${month}`,
+                year: selectedYear,
+                month,
+                tabLabel: `${month}월`,
+                listTitle: `${month}월`,
+                anchorId: `year${selectedYear}-month${month}`,
+                dataYear: String(selectedYear).slice(-2),
+            };
+        });
+
+        const nextYearMonths = [1, 2].map((month) => ({
+            key: `${nextYear}-${month}`,
+            year: nextYear,
+            month,
+            tabLabel: `${shortNextYear}.${month}월`,
+            listTitle: `${nextYear}년 / ${month}월`,
+            anchorId: `year${nextYear}-month${month}`,
+            dataYear: shortNextYear,
+        }));
+
+        return [...currentYearMonths, ...nextYearMonths];
+    }, [selectedYear]);
+
+    // "연도-월" -> "날짜(요일)" -> 일정 배열 형태로 그룹핑
+    const groupedByMonthAndDay = useMemo(() => {
+        const map = new Map<string, Map<string, ScheduleItem[]>>();
+        const scheduleList = Array.isArray(schedules) ? schedules : [];
+
+        for (const item of scheduleList) {
+            const { year, month, dayLabel } = parseDateParts(item.startDate);
+            const monthKey = `${year}-${month}`;
+
+            if (!map.has(monthKey)) {
+                map.set(monthKey, new Map<string, ScheduleItem[]>());
+            }
+            const dayMap = map.get(monthKey)!;
+            if (!dayMap.has(dayLabel)) {
+                dayMap.set(dayLabel, []);
+            }
+            dayMap.get(dayLabel)!.push(item);
+        }
+
+        return map;
+    }, [schedules]);
+
+    const handlePrevYear = () => {
+        const prev = selectedYear - 1;
+        setSelectedYear(prev);
+        setActiveMonthKey(`${prev}-3`);
+    };
+
+    const handleNextYear = () => {
+        const next = selectedYear + 1;
+        setSelectedYear(next);
+        setActiveMonthKey(`${next}-3`);
+    };
+
     return (
         <div className="bn-list-schedule">
             <div className="b-schedule-month-box">
                 <ul>
                     <li className="b-schedule-year">
-                        <button type="button" className="b-cal-prev-button" title="이전 연도 보기"><span>이전 연도 보기</span></button>
-                        <p><span>2026</span></p>
-                        <button type="button" className="b-cal-next-button" title="다음 연도 보기"><span>다음 연도 보기</span></button>
+                        <button
+                            type="button"
+                            className="b-cal-prev-button"
+                            title="이전 연도 보기"
+                            onClick={handlePrevYear}
+                        >
+                            <span>이전 연도 보기</span>
+                        </button>
+                        <p>
+                            <span>{selectedYear}</span>
+                        </p>
+                        <button
+                            type="button"
+                            className="b-cal-next-button"
+                            title="다음 연도 보기"
+                            onClick={handleNextYear}
+                        >
+                            <span>다음 연도 보기</span>
+                        </button>
                     </li>
-                    <li><a href="#year2026-month3" data-year="26" data-month="3" title="탭" className="tab-month-item">3월</a></li>
-                    <li><a href="#year2026-month4" data-year="26" data-month="4" title="탭" className="tab-month-item">4월</a></li>
-                    <li><a href="#year2026-month5" data-year="26" data-month="5" title="탭" className="tab-month-item">5월</a></li>
-                    <li><a href="#year2026-month6" data-year="26" data-month="6" title="탭" className="tab-month-item">6월</a></li>
-                    <li><a href="#year2026-month7" data-year="26" data-month="7" title="탭" className="tab-month-item">7월</a></li>
-                    <li><a href="#year2026-month8" data-year="26" data-month="8" title="탭" className="tab-month-item">8월</a></li>
-                    <li><a href="#year2026-month9" data-year="26" data-month="9" title="탭" className="tab-month-item">9월</a></li>
-                    <li><a href="#year2026-month10" data-year="26" data-month="10" title="탭" className="tab-month-item">10월</a></li>
-                    <li><a href="#year2026-month11" data-year="26" data-month="11" title="탭" className="tab-month-item">11월</a></li>
-                    <li className="active"><a href="#year2026-month12" data-year="26" data-month="12" title="탭" className="tab-month-item">12월</a></li>
-                    <li><a href="#year2027-month1" data-year="27" data-month="1" title="탭" className="tab-month-item">27.1월</a></li>
-                    <li><a href="#year2027-month2" data-year="27" data-month="2" title="탭" className="tab-month-item">27.2월</a></li>
+                    {monthTabs.map((tab) => {
+                        const isActive = activeMonthKey === tab.key;
+                        return (
+                            <li key={tab.key} className={isActive ? "active" : undefined}>
+                                <a
+                                    href={`#${tab.anchorId}`}
+                                    data-year={tab.dataYear}
+                                    data-month={tab.month}
+                                    title="탭"
+                                    className="tab-month-item"
+                                    onClick={() => setActiveMonthKey(tab.key)}
+                                >
+                                    {tab.tabLabel}
+                                </a>
+                            </li>
+                        );
+                    })}
                 </ul>
             </div>
+
             <div className="b-schedule-list-box">
-                {/* 3월 */}
-                <div id="year2026-month3">
-                    <p>3월</p>
-                    <div>
-                        <div>
-                            <p>03(화)</p>
-                            <ul>
-                                <li>[학교일정] 1학기 개강 및 입학식</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p>16(월)</p>
-                            <ul>
-                                <li>[학교일정] 수강신청 확인 및 변경 기간</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+                {isLoading && <p>학사일정을 불러오는 중입니다...</p>}
+                {isError && (
+                    <p>
+                        {error instanceof Error
+                            ? error.message
+                            : "학사일정을 불러오지 못했습니다."}
+                    </p>
+                )}
 
-                {/* 4월 */}
-                <div id="year2026-month4">
-                    <p>4월</p>
-                    <div>
-                        <div>
-                            <p>15(수)</p>
-                            <ul>
-                                <li>[학교일정] 1학기 중간고사</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p>27(월)</p>
-                            <ul>
-                                <li>[학교일정] 소멸과목 성적포기 (개강 후 4주차)</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+                {!isLoading &&
+                    !isError &&
+                    monthTabs.map((tab) => {
+                        const dayMap = groupedByMonthAndDay.get(tab.key);
+                        const dayEntries = dayMap ? Array.from(dayMap.entries()) : [];
+                        const isActiveMonth = activeMonthKey === tab.key;
 
-                {/* 5월 */}
-                <div id="year2026-month5">
-                    <p>5월</p>
-                    <div>
-                        <div>
-                            <p>05(화)</p>
-                            <ul>
-                                <li>[학교일정] 어린이날 휴강</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p>18(월)</p>
-                            <ul>
-                                <li>[학교일정] 개교기념일 행사</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 6월 */}
-                <div id="year2026-month6">
-                    <p>6월</p>
-                    <div>
-                        <div>
-                            <p>15(월)</p>
-                            <ul>
-                                <li>[학교일정] 1학기 기말고사</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p>22(월)</p>
-                            <ul>
-                                <li>[학교일정] 1학기 성적 입력 및 정정 기간</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 7월 */}
-                <div id="year2026-month7">
-                    <p>7월</p>
-                    <div>
-                        <div>
-                            <p>01(수)</p>
-                            <ul>
-                                <li>[학교일정] 하계 계절학기 시작</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 8월 */}
-                <div id="year2026-month8">
-                    <p>8월</p>
-                    <div>
-                        <div>
-                            <p>03(월)</p>
-                            <ul>
-                                <li>[학교일정] 2학기 수강신청 (학년별 실시)</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p>21(금)</p>
-                            <ul>
-                                <li>[학교일정] 후기 학위수여식</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 9월 */}
-                <div id="year2026-month9">
-                    <p>9월</p>
-                    <div>
-                        <div>
-                            <p>01(화)</p>
-                            <ul>
-                                <li>[학교일정] 2학기 개강</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p>14(월)</p>
-                            <ul>
-                                <li>[학교일정] 2학기 휴학신청 : 휴학 시 등록금 5/6 반환</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 10월 */}
-                <div id="year2026-month10">
-                    <p>10월</p>
-                    <div>
-                        <div>
-                            <p>09(금)</p>
-                            <ul>
-                                <li>[학교일정] 한글날 휴강</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p>20(화)</p>
-                            <ul>
-                                <li>[학교일정] 2학기 중간고사</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 11월 */}
-                <div id="year2026-month11" className="active">
-                    <p>11월</p>
-                    <div>
-                        <div>
-                            <p>02(월)</p>
-                            <ul>
-                                <li>[학교일정] 2학기 세부성적 입력</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p>16(월)</p>
-                            <ul>
-                                <li>[학교일정] 2027학년도 전과지원 신청기간 (숙명포털시스템)</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 12월 */}
-                <div id="year2026-month12">
-                    <p>12월</p>
-                    <div>
-                        <div>
-                            <p>21(월)</p>
-                            <ul>
-                                <li>[학교일정] 2학기 기말고사</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 27년 1월 */}
-                <div id="year2027-month1">
-                    <p>2027년 / 1월</p>
-                    <div>
-                        <div>
-                            <p>04(월)</p>
-                            <ul>
-                                <li>[학교일정] 동계 계절학기 개강</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 27년 2월 */}
-                <div id="year2027-month2">
-                    <p>2027년 / 2월</p>
-                    <div>
-                        <div>
-                            <p>-</p>
-                            <ul>
-                                <li>일정없음</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+                        return (
+                            <div
+                                key={tab.key}
+                                id={tab.anchorId}
+                                className={isActiveMonth ? "active" : undefined}
+                            >
+                                <p>{tab.listTitle}</p>
+                                <div>
+                                    {dayEntries.length > 0 ? (
+                                        dayEntries.map(([dayLabel, items]) => (
+                                            <div key={dayLabel}>
+                                                <p>{dayLabel}</p>
+                                                <ul>
+                                                    {items.map((item) => (
+                                                        <li key={item.id}>
+                                                            {item.title}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        ))
+                                    ) : (
+                                        <div>
+                                            <p>-</p>
+                                            <ul>
+                                                <li>일정없음</li>
+                                            </ul>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        );
+                    })}
             </div>
-            {/* <BoardButton mode="list" align="right" /> */}
+
+            <BoardButton mode="list" align="right" basePath="/academic/schedule" />
         </div>
     );
 }

@@ -39,8 +39,8 @@
 .bn-write-schedule .b-sche-month-box > div .b-title-box{display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:1.9rem 1rem;width:15rem;background-color:var(--color20);box-sizing:border-box;}
 .bn-write-schedule .b-sche-month-box > div .b-title-box p{font-size:1.8rem;font-weight:var(--font-weight-medium);line-height:2.6rem;}
 .bn-write-schedule .b-sche-month-box > div .b-con-box{display:flex;align-items:center;gap:2rem;padding:0 2rem;width:calc(100% - 15rem);box-sizing:border-box;}
-.bn-write-schedule .b-sche-month-box > div .b-con-box div{max-width:20rem;width:100%;}
-.bn-write-schedule .b-sche-month-box > div .b-con-box div.b-detail-box{max-width:unset;width:100%;}
+.bn-write-schedule .b-sche-month-box > div .b-con-box > div{max-width:20rem;width:100%;}
+.bn-write-schedule .b-sche-month-box > div .b-con-box > div.b-detail-box{max-width:unset;width:100%;}
 .bn-write-schedule .b-sche-month-box > div .b-con-box .b-input{width:100%;}
 .bn-write-schedule .b-sche-month-box > div .b-con-box .b-sche-del{flex-shrink:0;width:3.2rem;height:3.2rem;background:url(../../../public/assets/images/common/ico-sche-del.svg) no-repeat center/100%;text-indent:-9999px;overflow:hidden;}
 .bn-write-schedule .b-sche-month-box .b-sche-btn-box{display:flex;justify-content:flex-end;align-items:center;gap:2rem;margin:2rem 0 0;}
@@ -117,7 +117,7 @@
 	.bn-write-schedule .b-sche-month-box > div .b-title-box{padding:1rem;width:100%;}
 	.bn-write-schedule .b-sche-month-box > div .b-title-box p{font-size:1.6rem;line-height:2.4rem;}
 	.bn-write-schedule .b-sche-month-box > div .b-con-box{gap:1rem;padding:0;width:100%;}
-	.bn-write-schedule .b-sche-month-box > div .b-con-box div{max-width:15rem;}
+	.bn-write-schedule .b-sche-month-box > div .b-con-box > div{max-width:15rem;}
 	.bn-write-schedule .b-sche-month-box > div .b-con-box .b-sche-del{width:2.6rem;height:2.6rem;}
 	.bn-write-schedule .b-sche-month-box .b-sche-btn-box{flex-direction:row;gap:1.5rem;margin:1.5rem 0 0;}
 	.bn-write-schedule .b-sche-month-box .b-sche-btn-box span{font-size:1.4rem;line-height:2.2rem;}
