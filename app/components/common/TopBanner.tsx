@@ -62,6 +62,9 @@ export default function TopBanner() {
                     className="top-banner-swiper"
                 >
                     <SwiperSlide>
+                        <div><Link href="/community/notice/1" title="바로가기"><span>테스트계정 정보 확인(클릭)</span></Link></div>
+                    </SwiperSlide>
+                    <SwiperSlide>
                         <div><Link href="/about/greeting" title="바로가기"><span>사용자 경험과 기술을 잇는 개발자, 프론트엔드학과에 오신 것을 환영합니다</span></Link></div>
                     </SwiperSlide>
                     <SwiperSlide>
